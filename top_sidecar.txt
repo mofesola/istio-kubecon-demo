@@ -1,0 +1,8 @@
+Mode: sidecar
+Namespace: mesh-sidecar
+App containers (fortio):
+fortio-client-6d6cc9f4b8-qbkqk   fortio        90m    13Mi    
+fortio-server-78f668d66f-xbm4v   fortio        303m   9Mi     
+Proxy containers (istio-proxy sidecars):
+fortio-client-6d6cc9f4b8-qbkqk   istio-proxy   309m   146Mi   
+fortio-server-78f668d66f-xbm4v   istio-proxy   329m   142Mi   

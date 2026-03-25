@@ -1,0 +1,29 @@
+# Istio ambient waypoint: Istiod reconciles a Deployment/Service from this Gateway.
+# Requires: namespace in ambient mode (istio.io/dataplane-mode=ambient) and Gateway API CRDs.
+# Cross-namespace attachment: allowedRoutes.namespaces allows routes from all namespaces.
+#
+# After the waypoint pods exist, enroll workloads with istio.io/use-waypoint=<gateway name>.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: default-waypoint
+  namespace: default
+  annotations:
+    # Proxy bootstrap tuning (Istio applies these to the generated waypoint proxy).
+    proxy.istio.io/config: |
+      terminationDrainDuration: 30s
+      concurrency: 4
+  labels:
+    istio.io/waypoint-for: all
+    app: waypoint-proxy
+    version: production
+    environment: prod-ec1
+spec:
+  gatewayClassName: istio-waypoint
+  listeners:
+    - name: mesh
+      port: 15008
+      protocol: HBONE
+      allowedRoutes:
+        namespaces:
+          from: All

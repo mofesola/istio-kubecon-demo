@@ -1,0 +1,6 @@
+Mode: ambient-l4
+Namespace: mesh-ambient-l4
+App containers (fortio):
+fortio-client-6d6cc9f4b8-k4c62   fortio   161m   13Mi   
+fortio-server-78f668d66f-6t26k   fortio   318m   10Mi   
+Proxy containers (ztunnel):

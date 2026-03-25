@@ -1,0 +1,15 @@
+# How workloads attach to a waypoint named "default-waypoint".
+#
+# Same namespace as the Gateway: set only istio.io/use-waypoint=<gateway name>
+# (see setup_namespaces.sh in this repo for Service/ServiceAccount labels).
+#
+# Different namespace than the Gateway (Istio 1.23+): set both use-waypoint and use-waypoint-namespace.
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: waypoint-consumer-example
+  labels:
+    istio.io/dataplane-mode: ambient
+    istio.io/use-waypoint: default-waypoint
+    istio.io/use-waypoint-namespace: default

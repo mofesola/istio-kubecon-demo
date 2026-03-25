@@ -1,0 +1,9 @@
+# Optional: kubectl apply -k waypoint-proxy-examples
+# Omit workload-use-waypoint-example.yaml if you only want Gateway + HPA + PDB.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - gateway-default-waypoint.yaml
+  - horizontalpodautoscaler-waypoint.yaml
+  - poddisruptionbudget-waypoint.yaml
+  # - workload-use-waypoint-example.yaml

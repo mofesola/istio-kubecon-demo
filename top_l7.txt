@@ -1,0 +1,7 @@
+Mode: ambient-l7
+Namespace: mesh-ambient-l7
+App containers (fortio):
+fortio-client-6d6cc9f4b8-tprtk     fortio        118m   13Mi   
+fortio-server-78f668d66f-pmn2r     fortio        336m   9Mi    
+Proxy containers (ztunnel + waypoint):
+fortio-waypoint-5b65f9b6d4-fkk6m   istio-proxy   370m   68Mi   

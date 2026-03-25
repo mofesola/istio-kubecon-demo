@@ -1,0 +1,11 @@
+# Selects waypoint pods for the Gateway named "default-waypoint" (standard Gateway API label).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: default-waypoint
+  namespace: default
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: default-waypoint
